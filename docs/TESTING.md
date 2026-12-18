@@ -39,8 +39,8 @@ These are results from the final run on 2026-12-18, against the code in this rep
 
 ## Not verified
 
-* **On Vercel itself.** The artefact has not yet been deployed; the local emulator implements only the routing features the build uses.
-* **Vercel Blob and a live Upstash Redis.** The Blob driver has never run against a real store. The Redis driver was tested against a local double of the Upstash REST protocol, which runs the Lua compare-and-set as its JavaScript equivalent; the script itself has not been executed by Redis.
+* **Two-player play on Vercel itself.** The production deployment (https://quorum-sand.vercel.app, built by Vercel from this repository) was checked on 2026-12-18 with one browser: the API, guest sign-in, room creation, lobby polling and a server-side Architect simulation (24/24 matches) all worked, with no runtime errors logged. A full two-player match has not yet been played there; the other deployment addresses are behind Vercel Authentication, so a second independent session was not available.
+* **Vercel Blob under concurrent play, and a live Upstash Redis.** The Blob driver served the single-browser checks above, but not concurrent writers. The Redis driver was tested against a local double of the Upstash REST protocol, which runs the Lua compare-and-set as its JavaScript equivalent; the script itself has not been executed by Redis.
 * **High-latency connections**, browsers other than Chrome, and real mobile devices.
 * **Load** beyond the concurrency shown here (four simultaneous rooms with sixteen clients).
 * **The Docker image.** No Docker daemon was available in the build environment.

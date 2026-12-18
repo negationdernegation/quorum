@@ -4,6 +4,8 @@ An online multiplayer platform for intellectual strategy games, in the tradition
 
 All competition is fictional. Resources are virtual and have no cash value. Nothing can be bought.
 
+**Live:** https://quorum-sand.vercel.app
+
 ## What is here
 
 * **An authoritative, stateless engine.** One deterministic reducer, server-enforced deadlines processed lazily (no timers), per-viewer projections (clients never receive hidden information), a command log with deterministic replay, and compare-and-set storage on PostgreSQL, Redis, Vercel Blob or local files. It runs as a single Vercel Function or as a Node process.
